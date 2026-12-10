@@ -1,0 +1,67 @@
+/*
+ * FUENTES — familias, tamaños y estilos de texto.
+ * Las fuentes (Google Fonts) se sirven desde el propio proyecto vía npm
+ * (@fontsource-variable/*), así funcionan sin internet en la red local.
+ */
+@import '@fontsource-variable/open-sans/wdth.css';
+@import '@fontsource-variable/archivo/wdth.css';
+
+:root {
+  /* Familias */
+  --fuente: 'Open Sans Variable', 'Open Sans', system-ui, sans-serif; /* principal */
+  --fuente-marca: 'Archivo Variable', var(--fuente); /* solo el nombre del negocio */
+
+  /* Tamaños (escala 1.25) */
+  --t-xs: 0.8rem;
+  --t-sm: 0.9rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.563rem;
+  --t-2xl: 1.953rem;
+}
+
+body {
+  font-family: var(--fuente);
+  font-size: var(--t-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Título principal de cada pantalla */
+.gen_tituloPagina {
+  font-size: var(--t-2xl);
+  font-weight: 800;
+}
+
+/* Nombre del negocio con la tipografía de marca */
+.gen_marca {
+  font-family: var(--fuente-marca);
+  font-weight: 800;
+  font-stretch: 115%;
+  line-height: 1.1;
+}
+
+/* Números alineados (importes, existencias, horas) */
+.gen_cifra {
+  font-variant-numeric: tabular-nums;
+  font-stretch: 87.5%;
+  font-weight: 700;
+}
+
+.gen_textoSecundario {
+  color: var(--text-secondary);
+}

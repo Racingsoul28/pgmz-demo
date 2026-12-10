@@ -1,0 +1,338 @@
+/*
+ * PANTALLA DE PERMISOS — prefijo prm_.
+ * Solo la distribución propia; tarjeta, tabla y campos vienen de sus hojas generales.
+ */
+
+.prm_pantalla {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.prm_cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+}
+
+.prm_resumen,
+.prm_ayuda {
+  margin: 0.25rem 0 0;
+}
+
+.prm_ayuda {
+  margin: 0;
+  font-size: var(--t-sm);
+}
+
+/* Grupo + búsqueda */
+.prm_herramientas {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.prm_grupo {
+  flex: 0 1 12rem;
+  min-width: 10rem;
+}
+
+.prm_buscar {
+  flex: 0 1 20rem;
+  min-width: 12rem;
+}
+
+/* La tabla se desplaza dentro de la tarjeta si no cabe */
+.prm_tablaContenedor {
+  overflow-x: auto;
+}
+
+.prm_tabla thead th {
+  vertical-align: bottom;
+}
+
+/* Fila con el nombre del grupo (Ventas, Compras...) */
+.tbl_datos tbody tr.prm_filaGrupo {
+  background: var(--bg-secondary);
+}
+
+.prm_filaGrupo th {
+  padding-top: 0.6rem;
+  color: var(--text-primary);
+  font-size: var(--t-md);
+}
+
+/* Queda a la vista aunque la tabla se desplace hacia los lados */
+.prm_tituloGrupo {
+  position: sticky;
+  left: 0.5rem;
+}
+
+.prm_cuentaGrupo {
+  margin-left: 0.6rem;
+  font-size: var(--t-xs);
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Celda del permiso: es encabezado de fila, pero con el aspecto de una celda normal */
+.tbl_datos th.prm_permiso {
+  padding: 0.6rem 0.5rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  vertical-align: top;
+  min-width: 14rem;
+}
+
+.prm_nombre,
+.prm_codigo,
+.prm_descripcion {
+  margin: 0;
+}
+
+.prm_nombre {
+  font-weight: 600;
+}
+
+.prm_codigo {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+.prm_descripcion {
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+.prm_etiquetaInactivo {
+  margin-left: 0.5rem;
+  font-size: var(--t-xs);
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.prm_inactivo .prm_nombre {
+  color: var(--text-secondary);
+}
+
+/* Columnas de tipo de usuario: centradas, con una marca si el tipo tiene el permiso */
+.tbl_datos .prm_columnaTipo {
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.prm_marca {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+.prm_sinMarca {
+  color: var(--text-disabled);
+}
+
+.tbl_datos .prm_columnaNumero {
+  text-align: center;
+  vertical-align: middle;
+  max-width: 9rem;
+}
+
+td.prm_columnaNumero {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 700px) {
+  .prm_herramientas {
+    justify-content: flex-start;
+  }
+
+  .prm_buscar,
+  .prm_grupo {
+    flex-basis: 100%;
+  }
+
+  /* La columna del permiso queda fija al desplazar la tabla hacia los lados */
+  .tbl_datos th.prm_permiso {
+    min-width: 10rem;
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--table);
+    box-shadow: 1px 0 0 var(--border);
+  }
+
+  .tbl_datos tbody tr:nth-child(even) th.prm_permiso {
+    background: var(--table-alt);
+  }
+}
+
+/* ---- Ventana "Agregar permiso" (pages/frm_permisosNuevo.jsx) ---- */
+.prm_formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Grupo y acción lado a lado */
+.prm_formularioFila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* .dlg_cuerpo p da margen y color secundario a los párrafos: aquí no aplica */
+.dlg_cuerpo.prm_formulario p {
+  margin: 0;
+}
+
+.dlg_cuerpo.prm_formulario .prm_codigoVista {
+  margin-top: -0.4rem;
+}
+
+.dlg_cuerpo.prm_formulario .inp_error {
+  color: var(--text-primary);
+}
+
+.prm_codigoVista code {
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--text-primary);
+}
+
+.prm_opcional {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.prm_formulario textarea {
+  resize: vertical;
+}
+
+.prm_tipos {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.prm_tipos legend {
+  padding: 0;
+  margin-bottom: 0.45rem;
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.prm_tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--t-sm);
+  cursor: pointer;
+}
+
+.prm_tipo input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--primary);
+}
+
+@media (max-width: 520px) {
+  .prm_formularioFila {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Botón Editar de cada fila */
+.tbl_datos .prm_acciones {
+  text-align: right;
+  vertical-align: middle;
+}
+
+.prm_boton {
+  padding: 0.35em 0.8em;
+  font-size: var(--t-sm);
+}
+
+/* Código del permiso al editar (no se cambia) */
+.prm_codigoFijo code {
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--text-primary);
+}
+
+/* Tipos de usuario con error: recuadro rojo alrededor de las casillas */
+.prm_tiposError {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radio);
+  background: color-mix(in srgb, var(--danger) 7%, transparent);
+}
+
+.prm_tiposError legend {
+  color: var(--danger);
+}
+
+.prm_tipos .inp_errorCampo {
+  flex-basis: 100%;
+}
+
+/* ---- Jerarquía: módulos › aplicativos › acciones ------------------------------- */
+/* Subtítulo del grupo: qué nivel es */
+.prm_subtituloGrupo {
+  position: sticky;
+  left: 0.5rem;
+  display: block;
+  margin-top: 0.1rem;
+  font-size: var(--t-xs);
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Los grupos de un aplicativo (acciones) se marcan con una línea: cuelgan de su módulo */
+.prm_filaGrupoNivel3 th {
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.prm_filaGrupoNivel3 .prm_tituloGrupo,
+.prm_filaGrupoNivel3 .prm_subtituloGrupo {
+  padding-left: 0.9rem;
+}
+
+/* "Depende de «Acceso a usuarios» › «Acceso a administración»" */
+.prm_depende {
+  margin: 0.15rem 0 0;
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+.prm_dependeSinEfecto {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+/* Formulario: dónde queda el permiso nuevo */
+.dlg_cuerpo.prm_formulario .prm_ubicacion p {
+  margin: -0.3rem 0 0;
+}
+
+.prm_ubicacion code {
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--text-primary);
+}
+
+.dlg_cuerpo.prm_formulario .prm_ubicacionError {
+  color: var(--warning);
+  font-weight: 600;
+}

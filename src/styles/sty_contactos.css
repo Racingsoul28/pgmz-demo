@@ -1,0 +1,144 @@
+/*
+ * TARJETA DE CONTACTOS — prefijo cnt_.
+ * Componente compartido (components/cmp_contactos.jsx) de proveedores y clientes, con su ventana
+ * para agregar o editar un contacto.
+ */
+
+.cnt_cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+}
+
+.cnt_boton {
+  padding: 0.35em 0.8em;
+  font-size: var(--t-sm);
+}
+
+.cnt_mensaje {
+  margin-bottom: 0.75rem;
+}
+
+.cnt_lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cnt_lista li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.cnt_lista li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.cnt_datos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cnt_nombre {
+  font-weight: 600;
+}
+
+.cnt_cargo {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.cnt_etiqueta {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  vertical-align: 0.1em;
+}
+
+.cnt_detalle {
+  font-size: var(--t-sm);
+  color: var(--text-secondary);
+}
+
+.cnt_nota {
+  font-style: italic;
+}
+
+.cnt_acciones {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 0.75rem;
+  font-size: var(--t-sm);
+  white-space: nowrap;
+}
+
+.cnt_quitar {
+  color: var(--danger);
+}
+
+.cnt_formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.cnt_fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.cnt_opcional {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.cnt_formulario textarea {
+  resize: vertical;
+}
+
+.cnt_casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cnt_casilla input {
+  margin-top: 0.2rem;
+  accent-color: var(--primary);
+}
+
+.cnt_casilla:has(input:disabled) {
+  cursor: default;
+}
+
+.cnt_casillaAyuda {
+  display: block;
+  font-weight: 400;
+}
+
+@media (max-width: 560px) {
+  .cnt_fila {
+    grid-template-columns: 1fr;
+  }
+}

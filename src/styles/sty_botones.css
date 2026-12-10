@@ -1,0 +1,118 @@
+/*
+ * BOTONES — prefijo btn_.
+ * Cada clase es completa por sí sola: <button class="btn_primario">.
+ */
+
+/* Base común */
+.btn_primario,
+.btn_secundario,
+.btn_acento,
+.btn_peligro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.65em 1.1em;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Acción principal (púrpura) */
+.btn_primario {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn_primario:hover {
+  background: var(--primary-hover);
+}
+
+.btn_primario:active {
+  background: var(--primary-active);
+}
+
+.btn_primario:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Acción alternativa (neutra) */
+.btn_secundario {
+  background: var(--btn-alt);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.btn_secundario:hover {
+  border-color: var(--primary);
+}
+
+/* Acción destacada (amarillo): usar con moderación */
+.btn_acento {
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+
+.btn_acento:hover {
+  background: var(--secondary-hover);
+}
+
+/* Botón con aspecto de enlace (p. ej. Cerrar sesión) */
+.btn_enlace {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Alternar tema claro / oscuro */
+.btn_tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  padding: 0.45em 0.85em;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--btn-alt);
+  color: var(--text-primary);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn_tema:hover {
+  border-color: var(--primary);
+}
+
+.btn_tema svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Acción que quita algo (desactivar): solo en confirmaciones */
+.btn_peligro {
+  background: var(--danger);
+  color: var(--on-status);
+}
+
+.btn_peligro:hover {
+  background: color-mix(in srgb, var(--danger) 85%, black);
+}
+
+.btn_peligro:disabled,
+.btn_secundario:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

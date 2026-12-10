@@ -1,0 +1,151 @@
+/*
+ * ACCESO — prefijo acc_.
+ * Módulos y aplicativos sin acceso (components/cmp_enlaceAcceso.jsx), la ventana
+ * "No tienes permiso" (cmp_sinPermiso.jsx) y la pantalla de una pestaña sin acceso
+ * (pages/frm_sinAcceso.jsx).
+ */
+
+/* Botón que reemplaza al enlace: hereda el aspecto del enlace, pero apagado */
+button.acc_bloqueado {
+  font: inherit;
+  cursor: not-allowed;
+}
+
+.acc_bloqueado,
+.acc_bloqueado:hover {
+  opacity: 0.5;
+  filter: grayscale(1);
+  box-shadow: none;
+}
+
+.acc_candado {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.acc_candado svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* Menú lateral: ocupa todo el ancho, con el candado a la derecha */
+.lay_lateralEnlace.acc_bloqueado {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+/* Botones de Inicio (Nueva venta…): candado junto al texto */
+.btn_primario.acc_bloqueado,
+.btn_secundario.acc_bloqueado,
+.lay_tarjetaEnlace.acc_bloqueado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lay_tarjetaEnlace.acc_bloqueado {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+/* Recuadro de aplicativo (pantalla de módulo) */
+.mod_aplicativo.acc_bloqueado {
+  width: 100%;
+  text-align: left;
+  border-style: dashed;
+}
+
+.mod_aplicativo.acc_bloqueado:hover {
+  border-color: var(--border);
+}
+
+.mod_sinAcceso {
+  display: none;
+}
+
+.acc_bloqueado .mod_sinAcceso {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.acc_bloqueado .mod_sinAcceso svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* Ventana "No tienes permiso" */
+.acc_dialogoTitulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.acc_dialogoIcono,
+.acc_pantallaIcono {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--danger);
+}
+
+.acc_dialogoIcono {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.acc_dialogoIcono svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Pestaña sin acceso */
+.acc_pantalla {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 34rem;
+  margin: 2rem auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.acc_pantalla p {
+  margin: 0;
+}
+
+.acc_pantallaIcono {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.acc_pantallaIcono svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.acc_pantallaAcciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}

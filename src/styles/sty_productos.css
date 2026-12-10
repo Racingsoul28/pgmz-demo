@@ -1,0 +1,636 @@
+/*
+ * PANTALLAS DE PRODUCTOS — prefijo pro_ (su estructura de lista, edición y tarjetas la usan
+ * también las demás pantallas de Catálogos: proveedores y clientes).
+ * Lista y edición de productos (frm_productos*), y la sección «Categorías, marcas y unidades»
+ * (frm_productosAuxiliares) con su ventana (frm_productosAuxiliaresFormulario).
+ */
+
+.pro_pantalla {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.pro_cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+}
+
+.pro_resumen {
+  margin: 0.25rem 0 0;
+}
+
+.pro_mono {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.pro_tablaContenedor {
+  overflow-x: auto;
+}
+
+.pro_nombre {
+  font-weight: 600;
+}
+
+.pro_detalle {
+  display: block;
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+.pro_filaInactiva td {
+  color: var(--text-secondary);
+}
+
+.pro_acciones {
+  text-align: right;
+  vertical-align: middle;
+}
+
+.pro_boton {
+  padding: 0.35em 0.8em;
+  font-size: var(--t-sm);
+}
+
+/* Mensaje con un botón a la derecha (conflicto) */
+.pro_mensaje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+/* Estado: punto de color de eti_estado, con el texto a tamaño de tabla */
+.pro_estado {
+  font-size: inherit;
+  color: inherit;
+}
+
+.pro_estadoActivo::before {
+  background: var(--success);
+}
+
+.pro_estadoInactivo::before {
+  background: var(--neutral);
+}
+
+/* ---- Casillas ------------------------------------------------------------------ */
+.pro_casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pro_casilla input {
+  margin-top: 0.2rem;
+  accent-color: var(--primary);
+}
+
+.pro_casilla:has(input:disabled) {
+  cursor: default;
+}
+
+.pro_casillaAyuda {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+/* ---- Categorías, marcas y unidades --------------------------------------------- */
+.pro_auxiliares .lay_tarjetaCabecera {
+  margin-bottom: 0.75rem;
+}
+
+.pro_pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.pro_pestana {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: -1px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--radio) var(--radio) 0 0;
+  background: none;
+  color: var(--text-secondary);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pro_pestana:hover {
+  color: var(--text-primary);
+}
+
+.pro_pestana[aria-selected='true'] {
+  border-color: var(--border);
+  border-bottom-color: var(--bg-surface);
+  background: var(--bg-surface);
+  color: var(--primary);
+}
+
+.pro_contador {
+  min-width: 1.6em;
+  padding: 0 0.4em;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: var(--t-xs);
+  text-align: center;
+}
+
+.pro_panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 1rem;
+}
+
+.pro_herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.pro_buscar {
+  flex: 0 1 18rem;
+  min-width: 11rem;
+}
+
+.pro_agregar {
+  margin-left: auto;
+}
+
+.pro_nota {
+  margin: 0;
+}
+
+.pro_subcategoria {
+  display: inline-block;
+  padding-left: 1.4rem;
+  position: relative;
+}
+
+.pro_subcategoria::before {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 0.1em;
+  width: 0.55rem;
+  height: 0.55em;
+  border-left: 1px solid var(--text-disabled);
+  border-bottom: 1px solid var(--text-disabled);
+}
+
+/* ---- Ventanas de captura ------------------------------------------------------- */
+.pro_formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dlg_cuerpo.pro_formulario p {
+  margin: 0;
+}
+
+.dlg_cuerpo.pro_formulario .inp_error {
+  color: var(--text-primary);
+}
+
+.pro_campoCorto input {
+  max-width: 9rem;
+}
+
+.pro_opcional {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.dlg_cuerpo .pro_uso {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 560px) {
+  .pro_buscar {
+    flex-basis: 100%;
+  }
+
+  .pro_agregar {
+    margin-left: 0;
+  }
+}
+
+.pro_auxiliares .tbl_datos td {
+  vertical-align: middle;
+}
+
+/* ---- Etiquetas -------------------------------------------------------------------- */
+.pro_titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+}
+
+.pro_etiqueta {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.pro_etiquetaPrincipal {
+  border-color: var(--secondary);
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+
+.pro_sinDato {
+  font-style: italic;
+  color: var(--text-disabled);
+}
+
+/* Existencia en o bajo el mínimo */
+.pro_bajo {
+  font-weight: 700;
+  color: var(--warning);
+}
+
+.pro_avisoCampo {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+/* ---- Lista de productos ------------------------------------------------------------ */
+.pro_listado {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pro_filtros {
+  display: grid;
+  grid-template-columns: minmax(14rem, 2fr) repeat(3, minmax(9rem, 1fr)) auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.pro_limpiar {
+  align-self: center;
+  margin-top: 1.4rem;
+  white-space: nowrap;
+}
+
+.pro_tabla td {
+  vertical-align: middle;
+}
+
+.pro_tablaContenedor[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+.pro_paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-size: var(--t-sm);
+}
+
+.pro_paginas {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ---- Ventana «Agregar producto» y campos ------------------------------------------ */
+.pro_dialogo {
+  width: min(calc(100% - 2rem), 40rem);
+}
+
+.pro_seccion {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.pro_seccion legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.pro_fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.pro_formulario textarea {
+  resize: vertical;
+}
+
+.pro_parecidos {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--warning);
+  border-radius: var(--radio);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  font-size: var(--t-sm);
+}
+
+.dlg_cuerpo .pro_parecidos p {
+  margin: 0 0 0.3rem;
+  color: var(--text-primary);
+}
+
+.pro_parecidos ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+/* ---- Edición (frm_productosEditar) ------------------------------------------------- */
+.pro_edicion {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.pro_edicion .lay_tarjetaCabecera {
+  margin-bottom: 0;
+}
+
+.pro_lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.pro_lateral .lay_tarjetaCabecera {
+  margin-bottom: 0.6rem;
+}
+
+.pro_edicionAcciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.pro_edicionAcciones .inp_ayuda {
+  margin: 0 auto 0 0;
+}
+
+.pro_listaSimple {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pro_listaSimple li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.pro_listaSimple li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.pro_itemInactivo .pro_nombre {
+  color: var(--text-secondary);
+}
+
+.pro_precio {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pro_mensajeTarjeta {
+  margin-bottom: 0.75rem;
+}
+
+/* Códigos de barras */
+.pro_codigoDatos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pro_codigoAcciones {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-size: var(--t-sm);
+}
+
+.pro_quitar {
+  color: var(--danger);
+}
+
+.pro_factorEdicion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pro_factorEdicion input {
+  width: 6rem;
+  padding: 0.35em 0.6em;
+}
+
+.pro_codigoNuevo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.pro_codigoCampos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5rem auto;
+  align-items: end;
+  gap: 0.6rem;
+}
+
+.pro_codigoBoton {
+  padding-top: 0.7em;
+  padding-bottom: 0.7em;
+}
+
+@media (max-width: 1000px) {
+  .pro_filtros {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pro_filtroBuscar {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .pro_edicion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .pro_fila,
+  .pro_filtros {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Precios por sucursal (frm_productosPrecios) ---------------------------------- */
+.pro_filtrosPrecios {
+  grid-template-columns: repeat(2, minmax(10rem, 1fr)) minmax(14rem, 2fr) minmax(10rem, 1fr) auto;
+}
+
+.pro_filtroCasilla {
+  align-self: center;
+  margin-top: 1.4rem;
+  white-space: nowrap;
+}
+
+.pro_filaCambiada td {
+  background: color-mix(in srgb, var(--secondary) 12%, transparent);
+}
+
+.pro_usar {
+  display: block;
+  margin-left: auto;
+  font-size: var(--t-xs);
+}
+
+.pro_campoPrecio input {
+  width: 7.5rem;
+  margin-left: auto;
+  padding: 0.4em 0.6em;
+  text-align: right;
+}
+
+.pro_errorPrecio {
+  justify-content: flex-end;
+  margin-top: 0.25rem;
+  text-align: left;
+}
+
+.pro_margenNegativo {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.pro_barraGuardar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  background: var(--bg-surface);
+  font-size: var(--t-sm);
+  color: var(--text-secondary);
+}
+
+.pro_barraActiva {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  border-color: var(--secondary);
+  box-shadow: 0 -4px 14px rgb(0 0 0 / 0.08);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.dlg_cuerpo .pro_resumenCambios {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: var(--t-sm);
+}
+
+.pro_resumenCambios li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dlg_cuerpo .pro_vistaPrevia {
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radio);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: var(--t-sm);
+}
+
+/* Historial de precios en la pestaña del producto */
+.pro_historial {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: var(--t-sm);
+}
+
+.pro_tablaHistorial {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 1000px) {
+  .pro_filtrosPrecios {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.pro_botonesCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}

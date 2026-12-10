@@ -1,0 +1,883 @@
+/*
+ * PANTALLAS DE OPERACIÓN — prefijo ope_
+ * Inventario (frm_inventario*), ajustes (frm_inventarioAjustes*) y el buscador de productos
+ * (cmp_buscarProducto). Usan además la estructura común de Catálogos (pro_).
+ */
+
+/* ---- Textos y estados -------------------------------------------------------------- */
+.ope_cifra {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ope_textoOk {
+  color: var(--success);
+}
+
+.ope_textoAlerta {
+  color: var(--warning);
+}
+
+.ope_textoPeligro {
+  color: var(--danger);
+}
+
+.ope_estadoOk::before {
+  background: var(--success);
+}
+
+.ope_estadoAlerta::before {
+  background: var(--warning);
+}
+
+.ope_estadoPeligro::before {
+  background: var(--danger);
+}
+
+.ope_estadoNeutro::before {
+  background: var(--neutral);
+}
+
+/* Estado dentro de una línea de texto (cabecera de un documento) */
+.ope_estadoEnLinea {
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ope_folio {
+  margin-left: 0.4rem;
+  font-size: var(--t-lg);
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.ope_cabeceraAcciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ope_mensaje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.ope_cargando {
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+
+/* ---- Resumen del inventario (tarjetas que filtran) --------------------------------- */
+.ope_datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+}
+
+.ope_dato {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--neutral);
+  border-radius: var(--radio);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ope_dato:disabled {
+  cursor: default;
+}
+
+.ope_dato:not(:disabled):hover {
+  background: var(--bg-elevated);
+}
+
+.ope_dato:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ope_datoAlerta {
+  border-left-color: var(--warning);
+}
+
+.ope_datoPeligro {
+  border-left-color: var(--danger);
+}
+
+.ope_datoActivo {
+  border-color: var(--secondary);
+  box-shadow: inset 0 0 0 1px var(--secondary);
+}
+
+.ope_datoTitulo {
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+.ope_datoValor {
+  font-size: var(--t-xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ope_filtros {
+  grid-template-columns: minmax(14rem, 2fr) repeat(auto-fit, minmax(9rem, 1fr));
+}
+
+/* ---- Ficha de inventario de un producto -------------------------------------------- */
+.ope_ficha {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.ope_ficha > :only-child {
+  grid-column: 1 / -1;
+}
+
+.ope_cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+}
+
+.ope_cifras dt {
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+.ope_cifras dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+.ope_cifraGrande {
+  font-size: var(--t-xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.ope_cifrasSecundarias {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.ope_cifraAccion {
+  display: flex;
+  align-items: flex-end;
+}
+
+.ope_config {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.ope_configCampos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+}
+
+.ope_acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.ope_tarjetaCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.ope_fechas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ope_fechas input {
+  padding: 0.45em 0.6em;
+}
+
+.ope_fecha {
+  white-space: nowrap;
+}
+
+/* ---- Buscador de productos ---------------------------------------------------------- */
+.ope_buscar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: min(100%, 22rem);
+  flex: 1;
+}
+
+.ope_buscarLista {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  max-height: 20rem;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  background: var(--bg-surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+}
+
+.ope_buscarOpcion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radio);
+  cursor: pointer;
+}
+
+.ope_buscarActiva {
+  background: var(--selection);
+}
+
+.ope_buscarDeshabilitada {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ope_buscarExtra {
+  flex-shrink: 0;
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ---- Ajustes ------------------------------------------------------------------------ */
+.ope_formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.ope_opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ope_opciones legend {
+  margin-bottom: 0.35rem;
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.ope_opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  cursor: pointer;
+}
+
+.ope_opcion:has(input:checked) {
+  border-color: var(--secondary);
+  background: var(--input-selected);
+}
+
+.ope_opcion input {
+  margin-top: 0.2rem;
+}
+
+.ope_opcionNombre {
+  display: block;
+  font-weight: 600;
+}
+
+.ope_encabezado {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(14rem, 2fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.ope_encabezadoError {
+  grid-column: 1 / -1;
+}
+
+.ope_datosDocumento {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(14rem, 2fr);
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.ope_datosDocumento dt {
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+.ope_datosDocumento dd {
+  margin: 0.15rem 0 0;
+}
+
+.ope_agregar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ope_agregar > .inp_ayuda {
+  margin: 0;
+}
+
+.ope_agregarBuscar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.ope_nueva {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ope_nuevaCampos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.ope_campoLote {
+  flex: 1 1 18rem;
+}
+
+.ope_campoFecha {
+  flex: 0 1 11rem;
+}
+
+.ope_campoCorto {
+  flex: 0 1 10rem;
+}
+
+.ope_campoCantidad {
+  flex: 0 1 9rem;
+}
+
+.ope_campoCantidad input {
+  text-align: right;
+}
+
+.ope_nuevaAcciones {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+  padding-top: 1.55rem;
+}
+
+.ope_campoTabla {
+  width: 6.5rem;
+  padding: 0.35em 0.5em;
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  background: var(--input);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: right;
+}
+
+.ope_campoTabla[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.ope_lineas td {
+  vertical-align: middle;
+}
+
+.ope_lineas tfoot th,
+.ope_lineas tfoot td {
+  border-top: 2px solid var(--border);
+  font-weight: 600;
+}
+
+.ope_lineas tfoot th {
+  text-align: left;
+}
+
+.ope_filaSinDiferencia td {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .ope_ficha,
+  .ope_encabezado,
+  .ope_datosDocumento {
+    grid-template-columns: 1fr;
+  }
+
+  .ope_nuevaAcciones {
+    padding-top: 0;
+  }
+}
+
+/* ---- Compras ------------------------------------------------------------------------ */
+.ope_opcionesLista {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.ope_estadoSecundario {
+  display: flex;
+  margin-top: 0.2rem;
+}
+
+.ope_compraCampos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.75rem;
+}
+
+.ope_compraProveedor,
+.ope_compraNota {
+  grid-column: span 2;
+}
+
+.ope_textoLargo {
+  overflow-wrap: anywhere;
+}
+
+.ope_modo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.ope_nuevaTotal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.2rem;
+  font-size: var(--t-sm);
+}
+
+.ope_nuevaTotal .pro_nombre {
+  font-size: var(--t-lg);
+}
+
+.ope_totales {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  margin: 1rem 0 0;
+  font-size: var(--t-sm);
+}
+
+.ope_totales div {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  min-width: min(100%, 20rem);
+}
+
+.ope_totales dt {
+  color: var(--text-secondary);
+}
+
+.ope_totales dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ope_totales .ope_totalFinal {
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border);
+  font-size: var(--t-lg);
+  font-weight: 700;
+}
+
+.ope_totales .ope_totalFinal dt {
+  color: var(--text-primary);
+}
+
+.ope_tachado {
+  text-decoration: line-through;
+}
+
+@media (max-width: 700px) {
+  .ope_compraProveedor,
+  .ope_compraNota {
+    grid-column: auto;
+  }
+}
+
+/* ---- Caja --------------------------------------------------------------------------- */
+.ope_cajas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.5rem;
+}
+
+.ope_cajas legend {
+  grid-column: 1 / -1;
+}
+
+.ope_opcionOcupada {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ope_filtroCorto select {
+  padding: 0.45em 0.6em;
+}
+
+.ope_totales.ope_totalesIzquierda {
+  align-items: stretch;
+  margin-top: 0;
+}
+
+.ope_totalesIzquierda div {
+  min-width: 0;
+}
+
+.ope_billetes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.4rem 1rem;
+}
+
+.ope_billete {
+  display: grid;
+  grid-template-columns: 4.5rem 5rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.ope_billete input {
+  width: 100%;
+  padding: 0.35em 0.5em;
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  background: var(--input);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 400;
+  text-align: right;
+}
+
+.ope_billete .ope_cifra {
+  font-weight: 400;
+  font-size: var(--t-xs);
+}
+
+.ope_totalContado {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radio);
+  background: var(--bg-elevated);
+}
+
+.ope_totalContado strong {
+  font-size: var(--t-lg);
+}
+
+/* ---- Ventas: punto de venta ---- */
+.ope_sinTurno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ope_sinTurno p {
+  margin: 0;
+}
+
+.ope_venta {
+  grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+}
+
+.ope_carrito {
+  margin-top: 1rem;
+}
+
+.ope_ventaResumen {
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ope_ventaCliente {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ope_ventaCliente > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.ope_documentos .ope_opcion {
+  padding-block: 0.5rem;
+}
+
+.ope_ventaTotales {
+  align-items: stretch;
+  margin: 0;
+}
+
+.ope_ventaTotales div,
+.ope_cobroTotales div {
+  min-width: 0;
+}
+
+.ope_totales .ope_ventaTotal {
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border);
+  font-size: var(--t-xl);
+  font-weight: 700;
+}
+
+.ope_totales .ope_ventaTotal dt {
+  color: inherit;
+}
+
+.ope_ventaAcciones {
+  justify-content: stretch;
+}
+
+.ope_ventaAcciones > * {
+  flex: 1;
+}
+
+.ope_botonCobrar {
+  flex: 2;
+  font-size: var(--t-lg);
+  font-weight: 700;
+}
+
+/* Lista de clientes (elegir cliente) */
+.ope_clientes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 22rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.ope_cliente {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ope_cliente > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.ope_cliente:hover {
+  background: var(--bg-elevated);
+}
+
+.ope_cliente:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ope_clienteCredito {
+  align-items: flex-end;
+  font-size: var(--t-sm);
+  white-space: nowrap;
+}
+
+/* Cobro */
+.ope_cobro {
+  width: min(32rem, calc(100vw - 2rem));
+}
+
+.ope_campoGrande {
+  font-size: var(--t-xl) !important;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ope_sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ope_pagoOtro {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) minmax(6rem, 1fr) minmax(7rem, 1.2fr) auto;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.ope_agregarPago {
+  align-self: flex-start;
+}
+
+.ope_cobroTotales {
+  align-items: stretch;
+}
+
+.ope_cobroListo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.ope_cobroListo p {
+  margin: 0;
+}
+
+.ope_cobroCambio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ope_cobroCambioValor {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--success);
+}
+
+/* ---- Ventas: detalle ---- */
+.ope_tituloTarjeta {
+  margin: 0 0 0.75rem;
+  font-size: var(--t-lg);
+}
+
+.ope_lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ope_papelContenedor {
+  overflow-x: auto;
+}
+
+/* Vista previa del documento: siempre como papel blanco, en ambos temas */
+.ope_papel {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: #fff;
+  color: #000;
+  border-radius: var(--radio);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+
+.ope_listaSimple {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ope_listaSimple li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border);
+  font-size: var(--t-sm);
+}
+
+.ope_listaSimple li > span:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 60rem) {
+  .ope_venta {
+    grid-template-columns: 1fr;
+  }
+
+  .ope_ventaResumen {
+    position: static;
+  }
+
+  .ope_pagoOtro {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Devolución de una venta */
+.ope_devolucion {
+  width: min(44rem, calc(100vw - 2rem));
+}
+
+/* Reimprimir una devolución o nota de crédito desde el detalle de la venta */
+.ope_reimprimir {
+  display: block;
+  margin-left: auto;
+  margin-top: 0.2rem;
+  font-size: var(--t-xs);
+}

@@ -1,0 +1,523 @@
+/*
+ * PANTALLAS DE SUCURSALES — prefijo suc_.
+ * Lista en tarjetas (frm_sucursales), ventana «Agregar sucursal» (frm_sucursalesAgregar)
+ * y edición en su propia pestaña (frm_sucursalesEditar). Campos en frm_sucursalesCampos.
+ */
+
+.suc_pantalla {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.suc_cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+}
+
+.suc_resumen {
+  margin: 0.25rem 0 0;
+}
+
+.suc_titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+}
+
+.suc_herramientas {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+.suc_buscar {
+  flex: 0 1 20rem;
+  min-width: 12rem;
+}
+
+.suc_verInactivas {
+  align-self: center;
+  margin-bottom: 0.4rem;
+}
+
+.suc_mono,
+.suc_codigo,
+.suc_factura {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+/* Mensaje con un botón a la derecha (conflicto, cambio desde otra pantalla) */
+.suc_mensaje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+/* ---- Etiquetas: Principal, Inactiva, Tu sucursal -------------------------------- */
+.suc_etiqueta {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.suc_etiquetaPrincipal {
+  border-color: var(--secondary);
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+
+.suc_etiquetaActual {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ---- Lista en tarjetas -------------------------------------------------------- */
+.suc_lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1rem;
+}
+
+.suc_tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.suc_tarjetaPrincipal {
+  border-top: 3px solid var(--secondary);
+}
+
+.suc_tarjetaInactiva {
+  opacity: 0.7;
+  border-style: dashed;
+}
+
+.suc_tarjetaCabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.suc_tarjetaNombre {
+  margin: 0;
+  font-size: var(--t-lg);
+}
+
+.suc_codigo {
+  margin: 0.1rem 0 0;
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+.suc_etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.suc_datos {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.suc_datos div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.suc_datos dt {
+  font-size: var(--t-sm);
+  color: var(--text-secondary);
+}
+
+.suc_datos dd {
+  margin: 0;
+  font-size: var(--t-sm);
+  overflow-wrap: anywhere;
+}
+
+.suc_sinDato {
+  font-style: italic;
+  color: var(--text-disabled);
+}
+
+.suc_tarjetaPie {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.suc_totales {
+  margin: 0;
+  font-size: var(--t-sm);
+  color: var(--text-secondary);
+}
+
+.suc_boton {
+  padding: 0.35em 0.9em;
+  font-size: var(--t-sm);
+}
+
+/* ---- Campos (frm_sucursalesCampos) ------------------------------------------- */
+.suc_formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dlg_cuerpo.suc_formulario p {
+  margin: 0;
+}
+
+.dlg_cuerpo.suc_formulario .inp_error {
+  color: var(--text-primary);
+}
+
+.suc_dialogo {
+  width: min(calc(100% - 2rem), 38rem);
+}
+
+.suc_seccion {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.suc_seccion legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.suc_fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.suc_filaCodigo {
+  grid-template-columns: 9rem 1fr;
+}
+
+.suc_establecimiento input {
+  max-width: 7rem;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.suc_factura {
+  color: var(--text-primary);
+}
+
+.suc_avisoCampo {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.suc_opcional {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.suc_formulario textarea {
+  resize: vertical;
+}
+
+.suc_casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.suc_casilla input {
+  margin-top: 0.2rem;
+  accent-color: var(--primary);
+}
+
+.suc_casilla:has(input:disabled) {
+  cursor: default;
+}
+
+.suc_casilla:has(input:disabled) > span:first-of-type {
+  opacity: 0.8;
+}
+
+.suc_casillaAyuda {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+/* ---- Edición (frm_sucursalesEditar) ------------------------------------------- */
+.suc_edicion {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.suc_edicion .lay_tarjetaCabecera {
+  margin-bottom: 0;
+}
+
+.suc_lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.suc_lateral .lay_tarjetaCabecera {
+  margin-bottom: 0.6rem;
+}
+
+.suc_listaSimple {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suc_listaSimple li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.suc_listaSimple li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.suc_enlace,
+.suc_cajaNombre {
+  font-weight: 600;
+}
+
+/* Enlace bloqueado (sin acceso a Usuarios): texto normal, sin aspecto de botón */
+button.suc_enlace {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+}
+
+.suc_tu {
+  color: var(--text-secondary);
+  font-size: var(--t-sm);
+}
+
+.suc_detalle {
+  display: block;
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+.suc_itemInactivo .suc_enlace,
+.suc_itemInactivo .suc_cajaNombre {
+  color: var(--text-secondary);
+}
+
+.suc_edicionAcciones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.suc_edicionAcciones .inp_ayuda {
+  margin: 0 auto 0 0;
+}
+
+.dlg_cuerpo .suc_consecuencias {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  font-size: var(--t-sm);
+}
+
+/* ---- Cajas y numeración (frm_sucursalesEditarCajas) ------------------------------ */
+.suc_cajas {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.suc_cajasCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0;
+}
+
+.suc_cajasCabecera > div {
+  flex: 1 1 22rem;
+}
+
+.suc_cajas > .gen_aviso,
+.suc_cajas > .inp_error {
+  margin: 0;
+}
+
+.suc_cajasLista {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.suc_caja {
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.suc_cajaInactiva {
+  background: var(--table-alt);
+}
+
+.suc_cajaCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.suc_cajaCabecera h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--t-base);
+}
+
+.suc_cajaAcciones {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.suc_cajaInactiva .suc_cajaNombre {
+  color: var(--text-secondary);
+}
+
+.suc_campoCorto input {
+  max-width: 7rem;
+}
+
+.suc_numTabla td {
+  vertical-align: top;
+}
+
+.suc_numUso {
+  font-size: var(--t-sm);
+}
+
+.suc_numFilaInactiva td {
+  color: var(--text-secondary);
+}
+
+.suc_numEstado {
+  white-space: nowrap;
+}
+
+.suc_numVigente::before {
+  background: var(--success);
+}
+
+.suc_numAlerta::before {
+  background: var(--warning);
+}
+
+.suc_numProblema::before {
+  background: var(--danger);
+}
+
+.suc_numInactiva::before {
+  background: var(--neutral);
+}
+
+.suc_numAcciones {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.suc_numAcciones .btn_enlace + .btn_enlace {
+  margin-left: 0.75rem;
+}
+
+/* ---- Pantallas pequeñas ------------------------------------------------------- */
+@media (max-width: 900px) {
+  .suc_edicion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .suc_fila,
+  .suc_filaCodigo {
+    grid-template-columns: 1fr;
+  }
+
+  .suc_datos div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .suc_buscar {
+    flex-basis: 100%;
+  }
+}

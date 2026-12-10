@@ -1,0 +1,116 @@
+/*
+ * PANTALLA DE LOGIN — prefijo lgn_.
+ * Solo la distribución propia de esta pantalla; campos, botones y
+ * etiquetas vienen de sus hojas generales.
+ */
+
+.lgn_pantalla {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr);
+}
+
+/* Bloque de marca (izquierda) */
+.lgn_marca {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  padding: clamp(2rem, 6vw, 5rem);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.lgn_nombre {
+  margin: 0;
+  max-width: 10ch;
+  font-size: clamp(2.8rem, 7vw, 5.6rem);
+  font-stretch: 125%;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.lgn_etiqueta {
+  align-self: flex-start;
+  margin: 0;
+  font-size: var(--t-lg);
+  font-weight: 700;
+}
+
+/* Formulario (derecha) */
+.lgn_panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.5rem;
+  background: var(--bg-surface);
+}
+
+.lgn_tema {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+}
+
+.lgn_form {
+  width: 100%;
+  max-width: 22rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.lgn_form h1 {
+  font-size: var(--t-xl);
+  margin-bottom: 0.5rem;
+}
+
+.lgn_form .btn_primario {
+  margin-top: 0.4rem;
+  padding-block: 0.8em;
+}
+
+/* Texto explicativo bajo el título */
+.lgn_texto {
+  margin: -0.6rem 0 0;
+  font-size: var(--t-sm);
+  color: var(--text-secondary);
+}
+
+/* Enlaces bajo el botón principal (Cancelar, Cerrar sesión) */
+.lgn_acciones {
+  display: flex;
+  justify-content: center;
+  font-size: var(--t-sm);
+}
+
+@media (max-width: 760px) {
+  .lgn_pantalla {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .lgn_marca {
+    padding: 2rem 1.5rem;
+    gap: 1rem;
+  }
+
+  .lgn_nombre {
+    max-width: none;
+    font-size: 2.4rem;
+  }
+
+  .lgn_etiqueta {
+    font-size: var(--t-md);
+  }
+
+  .lgn_panel {
+    place-items: start center;
+    padding-top: 4.5rem;
+  }
+
+  .lgn_tema {
+    top: 1rem;
+    right: 1rem;
+  }
+}

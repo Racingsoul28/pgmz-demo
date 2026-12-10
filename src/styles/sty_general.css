@@ -1,0 +1,56 @@
+/*
+ * GENERAL — reglas base de la página y utilidades reutilizables (prefijo gen_).
+ */
+
+:root {
+  --radio: 6px; /* redondeo de botones, campos y tarjetas */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--text-primary);
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Oculto a la vista pero legible por lectores de pantalla */
+.gen_soloLectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Aviso informativo */
+.gen_aviso {
+  margin: 0;
+  padding: 0.55rem 0.9rem;
+  border: 1px dashed var(--border);
+  border-left: 4px solid var(--info);
+  border-radius: var(--radio);
+  background: color-mix(in srgb, var(--info) 8%, transparent);
+  font-size: var(--t-sm);
+  color: var(--text-secondary);
+}

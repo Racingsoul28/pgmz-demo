@@ -1,0 +1,186 @@
+/*
+ * ESTRUCTURA — distribución de la aplicación y contenedores (prefijo lay_).
+ * Menú lateral, barra móvil, área de contenido y tarjetas.
+ */
+
+.lay_app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+}
+
+/* ---------- Menú lateral ---------- */
+.lay_lateral {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  background: var(--sidebar);
+  color: var(--text-primary);
+  border-right: 1px solid var(--border);
+}
+
+.lay_lateralNombre {
+  margin: 0 0.6rem 1.75rem;
+  font-size: var(--t-lg);
+  color: var(--primary);
+}
+
+.lay_lateralEnlace {
+  display: block;
+  margin-bottom: 0.15rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--radio);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: var(--t-sm);
+}
+
+.lay_lateralEnlace:hover {
+  background: var(--bg-elevated);
+}
+
+.lay_lateralEnlace.lay_lateralEnlaceActivo {
+  background: var(--sidebar-active);
+  box-shadow: inset 3px 0 0 var(--primary);
+  font-weight: 700;
+}
+
+.lay_lateralPie {
+  margin-top: auto;
+  padding: 1.5rem 0.6rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: var(--t-sm);
+}
+
+.lay_lateralUsuario {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+}
+
+.lay_lateralUsuario span {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* ---------- Barra superior (solo móvil) ---------- */
+.lay_barraMovil {
+  display: none;
+}
+
+/* ---------- Área de trabajo ---------- */
+/* El relleno lo pone cada pestaña (.pst_panel en sty_pestanas.css) */
+.lay_contenido {
+  min-width: 0;
+}
+
+/* Enlace para volver al módulo desde un aplicativo */
+.lay_volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-bottom: 0.75rem;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lay_volver::before {
+  content: '←' / ''; /* el lector de pantalla no lee la flecha */
+}
+
+.lay_volver:hover {
+  text-decoration: underline;
+}
+
+/* Contenido de ancho reducido (textos, mensajes) */
+.lay_angosto {
+  max-width: 40rem;
+}
+
+/* ---------- Tarjeta ---------- */
+.lay_tarjeta {
+  padding: 1.25rem 1.4rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+}
+
+.lay_tarjetaCabecera {
+  margin-bottom: 0.75rem;
+}
+
+.lay_tarjetaCabecera h2 {
+  font-size: var(--t-lg);
+}
+
+.lay_tarjetaCabecera p {
+  margin: 0.15rem 0 0;
+  font-size: var(--t-sm);
+  color: var(--text-secondary);
+}
+
+.lay_tarjetaVacio {
+  margin: 1rem 0;
+  color: var(--text-secondary);
+}
+
+.lay_tarjetaEnlace {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 900px) {
+  .lay_app {
+    grid-template-columns: 1fr;
+  }
+
+  .lay_barraMovil {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 1rem;
+    background: var(--header);
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lay_barraMovilNombre {
+    color: var(--primary);
+  }
+
+  .lay_barraMovil .btn_secundario {
+    padding: 0.4em 0.9em;
+  }
+
+  .lay_lateral {
+    display: none;
+    position: fixed;
+    inset: 3.4rem 0 0 0;
+    z-index: 1;
+    height: auto;
+    border-right: 0;
+  }
+
+  .lay_appMenuAbierto .lay_lateral {
+    display: flex;
+  }
+
+  .lay_lateralNombre {
+    display: none;
+  }
+}

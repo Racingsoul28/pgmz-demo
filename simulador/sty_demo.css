@@ -1,0 +1,105 @@
+/* Estilos propios de la demo (prefijo demo_): pantalla de carga y aviso flotante.
+   Usa las variables de tema del sistema (sty_colores.css) con valores de respaldo. */
+
+.demo_carga {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  color: var(--text-primary, #281d3a);
+  background: var(--bg-primary, #f7f3ff);
+}
+
+.demo_cargaRueda {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 4px solid var(--border, #ded3f5);
+  border-top-color: var(--primary, #7652c8);
+  border-radius: 50%;
+  animation: demo_girar 0.9s linear infinite;
+}
+
+@keyframes demo_girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.demo_aviso {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 9999;
+  max-width: 21rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+  color: var(--text-primary, #281d3a);
+}
+
+.demo_avisoContenido {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border, #ded3f5);
+  border-left: 4px solid var(--secondary, #e8b93f);
+  border-radius: 0.6rem;
+  background: var(--bg-surface, #fff);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+}
+
+.demo_avisoContenido p {
+  margin: 0.35rem 0;
+  line-height: 1.35;
+}
+
+.demo_avisoContenido code {
+  padding: 0 0.25rem;
+  border-radius: 0.25rem;
+  background: var(--bg-elevated, #eae1fa);
+}
+
+.demo_avisoBotones {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.demo_aviso button {
+  cursor: pointer;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border, #ded3f5);
+  border-radius: 0.4rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg-secondary, #f0e9ff);
+}
+
+.demo_aviso button[data-accion='reiniciar'] {
+  border-color: var(--primary, #7652c8);
+  color: var(--on-primary, #fff);
+  background: var(--primary, #7652c8);
+}
+
+.demo_avisoPestana {
+  display: none;
+  font-weight: 600;
+}
+
+.demo_avisoOculto .demo_avisoContenido {
+  display: none;
+}
+
+.demo_avisoOculto .demo_avisoPestana {
+  display: block;
+  margin-left: auto;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+}
+
+@media print {
+  .demo_aviso {
+    display: none;
+  }
+}

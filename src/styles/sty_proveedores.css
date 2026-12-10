@@ -1,0 +1,183 @@
+/*
+ * PANTALLAS DE PROVEEDORES — prefijo prv_.
+ * Lista (frm_proveedores), alta (frm_proveedoresAgregar) y pestaña de un proveedor
+ * (frm_proveedoresEditar, frm_proveedoresEditarProductos). La estructura general (lista,
+ * formulario, tarjetas) usa las clases pro_ de sty_productos.css.
+ */
+
+/* Días de visita: casillas en forma de botones */
+.prv_dias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.prv_dia {
+  position: relative;
+  cursor: pointer;
+}
+
+.prv_dia input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.prv_dia span[aria-hidden] {
+  display: inline-block;
+  min-width: 3.1rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--input);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.prv_dia input:checked + span {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.prv_dia input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.prv_dia input:disabled + span {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* Tarjeta «Cuenta» */
+.prv_cuenta {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.prv_cuenta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--t-sm);
+}
+
+.prv_cuenta dt {
+  color: var(--text-secondary);
+}
+
+.prv_cuenta dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.prv_saldo {
+  color: var(--warning);
+}
+
+/* Productos que surte */
+.prv_productos .lay_tarjetaCabecera {
+  margin-bottom: 0.75rem;
+}
+
+.prv_agregar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.prv_buscarProducto {
+  max-width: 32rem;
+}
+
+.prv_resultados {
+  max-width: 40rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.prv_resultados li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.prv_resultados li:first-child {
+  border-top: 0;
+}
+
+.prv_elegido {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.prv_elegidoNombre {
+  margin: 0;
+}
+
+.prv_enLinea {
+  display: inline;
+}
+
+.prv_elegidoCampos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+.prv_elegidoCampos .inp_campo {
+  width: min(18rem, 100%);
+}
+
+.prv_elegidoCampos .pro_casilla {
+  margin-bottom: 0.6rem;
+}
+
+.prv_filtroLista {
+  max-width: 20rem;
+  margin-bottom: 0.75rem;
+}
+
+.prv_campoCodigo {
+  width: 10rem !important;
+}
+
+.prv_accionesProducto {
+  text-align: right;
+  white-space: nowrap;
+  font-size: var(--t-sm);
+}
+
+.prv_accionesProducto .btn_enlace + .btn_enlace {
+  margin-left: 0.75rem;
+}
+
+/* Lista: solo búsqueda y estado */
+.prv_filtros {
+  grid-template-columns: minmax(14rem, 30rem) minmax(9rem, 12rem) auto;
+  justify-content: start;
+}
+
+@media (max-width: 1000px) {
+  .prv_filtros {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,74 @@
+/*
+ * ETIQUETAS E INDICADORES — prefijo eti_.
+ * Marcas pequeñas que comunican un estado.
+ */
+
+/* Etiqueta de anaquel (amarillo = requiere atención): motivo visual del sistema */
+.eti_anaquel {
+  --muesca: 0.55em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.25em 0.7em 0.25em calc(0.7em + var(--muesca));
+  background: var(--secondary);
+  color: var(--on-secondary);
+  clip-path: polygon(var(--muesca) 0, 100% 0, 100% 100%, var(--muesca) 100%, 0 50%);
+}
+
+/* Variante: producto agotado */
+.eti_anaquel.eti_agotado {
+  background: var(--danger);
+  color: var(--on-status);
+}
+
+/* Punto de color + texto (estado de conexión, tipo de movimiento) */
+.eti_estado,
+.eti_tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.eti_estado::before,
+.eti_tipo::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--neutral);
+}
+
+.eti_estado {
+  margin: 0;
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+.eti_estadoOk::before {
+  background: var(--success);
+}
+
+.eti_estadoError::before {
+  background: var(--danger);
+}
+
+.eti_tipo {
+  font-weight: 600;
+}
+
+.eti_tipoVenta::before {
+  background: var(--primary);
+}
+
+.eti_tipoEntrada::before {
+  background: var(--success);
+}
+
+.eti_tipoAjuste::before {
+  background: var(--warning);
+}
+
+.eti_tipoSalida::before {
+  background: var(--danger);
+}

@@ -1,0 +1,42 @@
+/*
+ * DIÁLOGOS — prefijo dlg_.
+ * Ventanas modales con <dialog> nativo (components/cmp_dialogoConfirmar.jsx).
+ */
+
+.dlg_dialogo {
+  width: min(calc(100% - 2rem), 28rem);
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.dlg_dialogo::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.dlg_titulo {
+  margin: 0 0 0.6rem;
+  font-size: var(--t-lg);
+}
+
+.dlg_cuerpo p {
+  margin: 0 0 0.6rem;
+  color: var(--text-secondary);
+}
+
+.dlg_acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+
+/* Diálogo con formulario: más ancho y con scroll propio si no cabe en la pantalla */
+.dlg_formulario {
+  width: min(calc(100% - 2rem), 34rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}

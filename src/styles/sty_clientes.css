@@ -1,0 +1,55 @@
+/*
+ * PANTALLAS DE CLIENTES — prefijo cli_.
+ * Lista (frm_clientes), alta (frm_clientesAgregar) y pestaña de un cliente (frm_clientesEditar).
+ * La estructura general (lista, formulario, tarjetas) usa las clases pro_ de sty_productos.css.
+ */
+
+/* Lista: búsqueda, crédito y estado */
+.cli_filtros {
+  grid-template-columns: minmax(14rem, 30rem) minmax(9rem, 13rem) minmax(9rem, 12rem) auto;
+  justify-content: start;
+}
+
+.cli_etiqueta {
+  margin-left: 0.5rem;
+  vertical-align: 0.1em;
+}
+
+.cli_vencido {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Tarjeta «Cuenta» */
+.cli_cuenta {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cli_cuenta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--t-sm);
+}
+
+.cli_cuenta dt {
+  color: var(--text-secondary);
+}
+
+.cli_cuenta dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.cli_saldo {
+  color: var(--warning);
+}
+
+@media (max-width: 1000px) {
+  .cli_filtros {
+    grid-template-columns: 1fr 1fr;
+  }
+}

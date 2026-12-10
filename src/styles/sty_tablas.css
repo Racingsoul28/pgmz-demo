@@ -1,0 +1,44 @@
+/*
+ * TABLAS — prefijo tbl_.
+ */
+
+.tbl_datos {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--table);
+  font-size: var(--t-sm);
+}
+
+.tbl_datos tbody tr:nth-child(even) {
+  background: var(--table-alt);
+}
+
+.tbl_datos th {
+  padding: 0.5rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.tbl_datos td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.tbl_datos td.gen_cifra {
+  font-size: var(--t-md);
+}
+
+/* Columna numérica (importes, cantidades): alineada a la derecha */
+.tbl_datos .tbl_numero {
+  text-align: right;
+}
+
+/* Columna prescindible: se oculta en pantallas pequeñas */
+@media (max-width: 700px) {
+  .tbl_datos .tbl_ocultarMovil {
+    display: none;
+  }
+}

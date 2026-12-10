@@ -1,0 +1,136 @@
+/*
+ * PANTALLA DE RESPALDOS Y AVISO DE MANTENIMIENTO — prefijo res_.
+ * La estructura de la pantalla (cabecera, tarjetas de resumen, tabla) viene de
+ * sty_productos.css (pro_) y sty_operacion.css (ope_); aquí solo lo propio.
+ */
+
+.res_datoDetalle {
+  font-size: var(--t-xs);
+}
+
+/* Botones de cada respaldo en una fila que se acomoda en pantallas angostas */
+.res_acciones {
+  white-space: nowrap;
+}
+
+.res_acciones .pro_boton + .pro_boton {
+  margin-left: 0.4rem;
+}
+
+/* Operación en curso con un indicador que gira */
+.res_enCurso,
+.res_mantenimientoEstado {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.res_girando {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  border: 0.18em solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: res_girar 0.9s linear infinite;
+}
+
+@keyframes res_girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .res_girando {
+    animation-duration: 3s;
+  }
+}
+
+/* Bases anteriores */
+.res_anteriores {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.res_anteriores li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.res_anteriores li > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Registro del servicio */
+.res_registroDetalle summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.res_registro {
+  margin: 0.75rem 0 0;
+  max-height: 22rem;
+  overflow: auto;
+  padding: 0.75rem;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Diálogo de restaurar */
+.res_restaurarLista {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: var(--t-sm);
+}
+
+.res_restaurarLista li + li {
+  margin-top: 0.3rem;
+}
+
+/* Aviso de mantenimiento (pantalla completa, no se puede cerrar) */
+.res_mantenimiento {
+  max-width: 32rem;
+}
+
+.res_mantenimiento::backdrop {
+  backdrop-filter: blur(2px);
+}
+
+/* Copia fuera del servidor: estado de la última descarga y botón */
+.res_externa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.res_externa p {
+  margin: 0;
+  flex: 1 1 22rem;
+}
+
+.res_pasos {
+  margin: 1rem 0 0;
+  padding-left: 1.25rem;
+  font-size: var(--t-sm);
+}
+
+.res_pasos li + li {
+  margin-top: 0.25rem;
+}

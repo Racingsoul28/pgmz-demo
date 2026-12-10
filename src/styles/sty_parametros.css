@@ -1,0 +1,467 @@
+/*
+ * PANTALLA DE PARÁMETROS — prefijo par_.
+ * Índice de grupos a la izquierda, una tarjeta por grupo y una barra para guardar.
+ * Tarjetas, campos y botones vienen de sus hojas generales.
+ */
+
+.par_pantalla {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.par_cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+}
+
+.par_resumen {
+  margin: 0.25rem 0 0;
+}
+
+.par_buscar {
+  flex: 0 1 22rem;
+  min-width: 12rem;
+}
+
+/* Mensaje con un botón a la derecha (conflicto al guardar) */
+.par_mensaje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.par_cuerpo {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* ---- Índice de grupos ---------------------------------------------------------- */
+.par_indice {
+  position: sticky;
+  top: 1rem;
+  padding: 0.9rem 0.6rem;
+}
+
+.par_indiceTitulo {
+  margin: 0 0 0.4rem 0.6rem;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.par_indice ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.par_indiceEnlace {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-radius: var(--radio);
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--t-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.par_indiceEnlace:hover {
+  background: var(--bg-secondary);
+}
+
+/* Sin coincidencias con la búsqueda */
+.par_indiceOculto {
+  color: var(--text-disabled);
+  cursor: default;
+}
+
+.par_indiceOculto:hover {
+  background: none;
+}
+
+.par_indiceNombre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.par_indiceCandado {
+  display: inline-flex;
+  color: var(--text-secondary);
+}
+
+.par_indiceCandado svg {
+  width: 0.85em;
+  height: 0.85em;
+}
+
+.par_indiceCuenta {
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+/* Cantidad de cambios sin guardar en el grupo */
+.par_indiceCambios {
+  min-width: 1.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---- Grupos ------------------------------------------------------------------- */
+.par_grupos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+/* Al ir a un grupo desde el índice queda un margen arriba */
+.par_grupo {
+  scroll-margin-top: 1rem;
+}
+
+.par_grupoCabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+}
+
+.par_etiquetaConsulta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.par_etiquetaConsulta svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+
+/* Cada parámetro: descripción a la izquierda, valor a la derecha */
+.par_fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  padding: 0.9rem 0.75rem;
+  border-top: 1px solid var(--border);
+  border-left: 3px solid transparent;
+}
+
+.par_fila:first-child {
+  border-top: 0;
+}
+
+/* Cambiado y sin guardar: línea dorada a la izquierda */
+.par_filaModificada {
+  border-left-color: var(--secondary);
+  background: color-mix(in srgb, var(--secondary) 7%, transparent);
+}
+
+.par_filaError {
+  border-left-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 5%, transparent);
+}
+
+.par_etiqueta p {
+  margin: 0;
+}
+
+.par_nombre {
+  font-weight: 600;
+}
+
+label.par_nombre {
+  cursor: pointer;
+}
+
+.par_etiquetaModificado {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  vertical-align: 0.1em;
+}
+
+.par_descripcion {
+  margin-top: 0.15rem;
+  font-size: var(--t-sm);
+  color: var(--text-secondary);
+}
+
+.par_clave {
+  margin-top: 0.25rem;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: var(--t-xs);
+  color: var(--text-disabled);
+}
+
+.par_control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.par_campo textarea {
+  resize: vertical;
+}
+
+/* Número con su unidad al lado */
+.par_numero {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.par_numero input {
+  width: 9rem;
+}
+
+.par_unidad {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Interruptor Sí / No */
+.par_interruptor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+.par_interruptor input {
+  position: absolute;
+  opacity: 0;
+  width: 2.6rem;
+  height: 1.5rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.par_interruptorPista {
+  position: relative;
+  width: 2.6rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--border);
+  transition: background 0.15s;
+}
+
+.par_interruptorPista::after {
+  content: '';
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform 0.15s;
+}
+
+.par_interruptor input:checked + .par_interruptorPista {
+  background: var(--primary);
+}
+
+.par_interruptor input:checked + .par_interruptorPista::after {
+  transform: translateX(1.1rem);
+}
+
+.par_interruptor input:focus-visible + .par_interruptorPista {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.par_interruptorTexto {
+  font-weight: 600;
+}
+
+/* Valor de solo consulta */
+.par_valorFijo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.55em 0;
+  font-weight: 600;
+}
+
+.par_valorVacio {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.par_fijoSistema {
+  font-size: var(--t-xs);
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Última modificación, o el valor guardado mientras hay un cambio */
+.par_meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+.par_deshacer {
+  font-size: var(--t-xs);
+}
+
+/* ---- Barra para guardar: queda pegada abajo mientras hay cambios -------------- */
+.par_barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  background: var(--bg-surface);
+}
+
+.par_barraActiva {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  border-color: var(--secondary);
+  box-shadow: 0 -4px 14px rgb(0 0 0 / 0.08);
+}
+
+.par_barraTexto {
+  margin: 0 auto 0 0;
+  font-size: var(--t-sm);
+  color: var(--text-secondary);
+}
+
+.par_barraActiva .par_barraTexto {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ---- Ventana con el resumen de cambios ---------------------------------------- */
+.dlg_cuerpo .par_resumenCambios {
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.par_resumenCambios li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radio);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.par_resumenNombre {
+  font-weight: 600;
+}
+
+.par_resumenGrupo {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.par_resumenValores {
+  font-size: var(--t-sm);
+  overflow-wrap: anywhere;
+}
+
+.par_resumenAntes {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+}
+
+.dlg_cuerpo .par_resumenAviso {
+  font-size: var(--t-sm);
+  color: var(--warning);
+  font-weight: 600;
+}
+
+/* ---- Pantallas pequeñas ------------------------------------------------------- */
+@media (max-width: 900px) {
+  .par_cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* El índice pasa arriba como una fila de botones */
+  .par_indice {
+    position: static;
+  }
+
+  .par_indiceTitulo {
+    display: none;
+  }
+
+  .par_indice ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .par_indiceEnlace {
+    width: auto;
+    border: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 640px) {
+  .par_fila {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .par_buscar {
+    flex-basis: 100%;
+  }
+}

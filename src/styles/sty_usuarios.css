@@ -1,0 +1,478 @@
+/*
+ * PANTALLA DE USUARIOS — prefijo usr_.
+ * Solo la distribución propia; tarjeta, tabla, botones y etiquetas vienen de sus hojas generales.
+ */
+
+.usr_pantalla {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.usr_cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+}
+
+.usr_resumen {
+  margin: 0.25rem 0 0;
+}
+
+/* Búsqueda + Agregar usuario */
+.usr_herramientas {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.usr_buscar {
+  flex: 0 1 20rem;
+  min-width: 12rem;
+}
+
+/* La tabla se desplaza dentro de la tarjeta si no cabe */
+.usr_tablaContenedor {
+  overflow-x: auto;
+}
+
+.usr_nombre,
+.usr_detalle {
+  margin: 0;
+}
+
+.usr_nombre {
+  font-weight: 600;
+}
+
+.usr_tu {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.usr_detalle {
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* Estado: punto de color de eti_estado, con el texto a tamaño de tabla */
+.usr_estado {
+  font-size: inherit;
+  color: inherit;
+}
+
+.usr_estadoActivo::before {
+  background: var(--success);
+}
+
+.usr_estadoPendiente::before {
+  background: var(--warning);
+}
+
+.usr_estadoBloqueado::before {
+  background: var(--danger);
+}
+
+.usr_estadoInactivo::before {
+  background: var(--neutral);
+}
+
+.usr_acciones {
+  text-align: right;
+  vertical-align: middle;
+}
+
+.usr_botones {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.usr_boton {
+  padding: 0.35em 0.8em;
+  font-size: var(--t-sm);
+}
+
+/* Pantallas pequeñas: el tipo pasa debajo del nombre (su columna se oculta) */
+.usr_soloMovil {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .usr_soloMovil {
+    display: block;
+  }
+
+  /* Búsqueda a todo el ancho y el botón debajo, alineado a la izquierda */
+  .usr_herramientas {
+    justify-content: flex-start;
+  }
+
+  .usr_buscar {
+    flex-basis: 100%;
+  }
+}
+
+/* ---- Ventana Agregar usuario (frm_usuariosAgregar) ---------------------------- */
+.usr_formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* .dlg_cuerpo p da margen y color secundario a los párrafos: aquí no aplica */
+.dlg_cuerpo.usr_formulario p {
+  margin: 0;
+}
+
+.dlg_cuerpo.usr_formulario .inp_error {
+  color: var(--text-primary);
+}
+
+/* Dos campos lado a lado */
+.usr_formularioFila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.usr_opcional {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.usr_verContrasena {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: -0.4rem;
+  font-size: var(--t-sm);
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .usr_formularioFila {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Pantalla Editar usuario (frm_usuariosEditar), en su propia pestaña ------- */
+.usr_edicion {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.usr_edicion .lay_tarjetaCabecera {
+  margin-bottom: 0;
+}
+
+/* Mensaje con un botón a la derecha (conflicto al guardar, cambio desde otra pestaña) */
+.usr_mensaje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.usr_datosAcceso {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: var(--t-sm);
+}
+
+.usr_datosAcceso div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.usr_datosAcceso dt {
+  color: var(--text-secondary);
+}
+
+.usr_datosAcceso dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* Casilla con su explicación debajo */
+.usr_casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.usr_casilla input {
+  margin-top: 0.2rem;
+}
+
+.usr_casilla:has(input:disabled) {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.usr_casillaAyuda {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.usr_edicionAcciones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.usr_edicionAcciones .inp_ayuda {
+  margin: 0 auto 0 0;
+}
+
+/* ---- Permisos del usuario (frm_usuariosEditarPermisos) ------------------------ */
+.usr_permisos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.usr_permisos .lay_tarjetaCabecera {
+  margin-bottom: 0;
+}
+
+.usr_permisos p {
+  margin: 0;
+}
+
+.usr_permisos .usr_permisosResumen {
+  margin-top: 0.2rem;
+  font-size: var(--t-sm);
+}
+
+.usr_permisosGrupos {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.usr_permisosGrupo {
+  margin: 0 0 0.4rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--t-sm);
+  color: var(--text-secondary);
+}
+
+.usr_permisosLista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.usr_permisoNombre {
+  font-weight: 600;
+}
+
+.usr_permisoCodigo {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+.usr_permisoDetalle {
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+.usr_permisos .usr_permisoMarcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+}
+
+.usr_permisoMarca {
+  padding: 0.05em 0.5em;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: var(--t-xs);
+  color: var(--text-secondary);
+}
+
+/* Vencido o permiso inactivo: se muestra, pero atenuado */
+.usr_permisoApagado .usr_permisoNombre,
+.usr_permisoApagado .usr_permisoCodigo {
+  opacity: 0.6;
+}
+
+.usr_permisoApagado .usr_permisoNombre {
+  text-decoration: line-through;
+}
+
+@media (max-width: 900px) {
+  .usr_edicion,
+  .usr_permisos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Título de la tarjeta con su botón a la derecha (Agregar permiso) */
+.usr_permisosCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+}
+
+/* Permiso con su botón (Retirar) a la derecha */
+.usr_permisoFila {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.usr_permisoTexto {
+  min-width: 0;
+}
+
+.usr_permisoFila > button {
+  flex-shrink: 0;
+}
+
+/* ---- Tipos de usuario (frm_usuariosTipos, frm_usuariosTiposEditar) ------------ */
+.usr_tiposAviso {
+  margin: 0 0 0.75rem;
+}
+
+/* Textareas de los formularios: solo crecen hacia abajo */
+.usr_formulario textarea {
+  resize: vertical;
+}
+
+/* La tarjeta de permisos ocupa las dos columnas de la edición */
+.usr_tipoPermisos {
+  grid-column: 1 / -1;
+}
+
+.usr_tipoBuscar {
+  flex: 0 1 18rem;
+  min-width: 12rem;
+}
+
+/* Grupos de permisos en columnas que se acomodan al ancho */
+.usr_tipoGrupos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem 1.5rem;
+  align-items: start;
+}
+
+.usr_tipoGrupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.usr_tipoGrupoTitulo {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.15rem;
+  padding: 0 0 0.3rem;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.usr_tipoGrupoCuenta {
+  font-weight: 400;
+  font-size: var(--t-xs);
+}
+
+.usr_tipoGrupoBoton {
+  font-size: var(--t-xs);
+}
+
+/* Cada permiso: casilla + nombre, código y descripción */
+.usr_tipoPermiso {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: var(--radio);
+  font-size: var(--t-sm);
+  cursor: pointer;
+}
+
+.usr_tipoPermiso:hover {
+  background: var(--bg-secondary);
+}
+
+.usr_tipoPermiso input {
+  flex-shrink: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.15rem;
+  accent-color: var(--primary);
+}
+
+.usr_tipoPermiso .usr_permisoTexto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.4rem;
+}
+
+.usr_tipoPermiso .usr_permisoCodigo,
+.usr_tipoPermiso .usr_permisoDetalle {
+  flex-basis: 100%;
+}
+
+.usr_tipoPermiso:has(input:disabled) {
+  cursor: default;
+}
+
+/* Permiso marcado o desmarcado sin guardar */
+.usr_tipoPermisoCambio {
+  background: var(--bg-secondary);
+}
+
+.usr_tipoCambio {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Permiso que no tiene efecto: le falta el acceso a su aplicativo o a su módulo */
+.usr_permisoMarca.usr_sinEfecto {
+  border-color: var(--warning);
+  color: var(--warning);
+  font-weight: 600;
+}

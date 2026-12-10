@@ -1,0 +1,203 @@
+/*
+ * PANTALLA DE INICIO (panel) — prefijo ini_.
+ * Solo la distribución propia de esta pantalla; tarjetas, tablas, botones y
+ * etiquetas vienen de sus hojas generales.
+ */
+
+.ini_pantalla {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* Saludo + acciones rápidas */
+.ini_cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+}
+
+.ini_fecha {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+}
+
+.ini_acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Resumen de hoy: una sola franja, no tarjetas sueltas */
+.ini_cifras {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+}
+
+.ini_dato {
+  padding: 1.1rem 1.4rem;
+}
+
+.ini_dato + .ini_dato {
+  border-left: 1px solid var(--border);
+}
+
+.ini_dato dt {
+  font-size: var(--t-sm);
+  color: var(--text-secondary);
+}
+
+.ini_dato dd {
+  margin: 0.15rem 0 0;
+  font-size: var(--t-xl);
+  line-height: 1.15;
+}
+
+.ini_dato.ini_datoPrincipal {
+  background: var(--selection);
+}
+
+.ini_datoPrincipal dd {
+  font-size: var(--t-2xl);
+  color: var(--primary);
+}
+
+/* Dos columnas: por reponer | últimos movimientos */
+.ini_columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Lista de productos por reponer */
+.ini_reponer {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ini_reponerFila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.ini_reponerProducto {
+  margin: 0;
+  font-weight: 600;
+}
+
+.ini_reponerDetalle {
+  margin: 0;
+  font-size: var(--t-sm);
+  color: var(--text-secondary);
+}
+
+.ini_reponerFila .eti_anaquel {
+  flex-shrink: 0;
+  font-size: var(--t-sm);
+}
+
+@media (max-width: 1050px) {
+  .ini_columnas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .ini_cifras {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ini_datoPrincipal {
+    grid-column: 1 / -1;
+  }
+
+  .ini_dato + .ini_dato {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .ini_dato:nth-child(3) {
+    border-left: 1px solid var(--border);
+  }
+
+  .ini_dato:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .ini_acciones {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .ini_acciones .btn_primario {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Nota bajo la cifra principal (semana, crédito) */
+.ini_dato dd.ini_datoNota {
+  margin-top: 0.35rem;
+  font-size: var(--t-sm);
+  color: var(--text-secondary);
+}
+
+/* Pendientes: turno, cobros y pagos vencidos, traslados, lotes */
+.ini_avisos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ini_aviso {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0 0.6rem 0.85rem;
+  border-top: 1px solid var(--border);
+  border-left: 3px solid var(--neutral);
+}
+
+.ini_avisoUrgente {
+  border-left-color: var(--danger);
+}
+
+.ini_aviso .ini_avisoEnlace {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Enlace al documento en la tabla de movimientos */
+.ini_enlaceDocumento {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ini_enlaceDocumento:hover,
+.ini_enlaceDocumento:focus-visible {
+  text-decoration: underline;
+}
+
+.ini_hora {
+  white-space: nowrap;
+}

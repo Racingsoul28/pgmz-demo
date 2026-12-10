@@ -1,0 +1,99 @@
+/*
+ * COLORES — fondos, textos, bordes y estados de cada tema.
+ * Solo define variables; no contiene clases.
+ * Fuente: frontend/esquema_colores_inventario.md
+ * El tema activo lo marca data-theme="light|dark" en <html>.
+ */
+
+/* ---------- Tema claro (predeterminado) ---------- */
+:root,
+[data-theme='light'] {
+  /* Fondos */
+  --bg-primary: #f7f3ff; /* fondo general */
+  --bg-secondary: #f0e9ff;
+  --bg-surface: #ffffff; /* tarjetas */
+  --bg-elevated: #eae1fa;
+  --border: #ded3f5;
+
+  /* Textos */
+  --text-primary: #281d3a;
+  --text-secondary: #6f6382;
+  --text-disabled: #a69bb7;
+
+  /* Identidad */
+  --primary: #7652c8;
+  --primary-hover: #6340b0;
+  --primary-active: #55349c;
+  --on-primary: #ffffff; /* texto sobre --primary */
+
+  --secondary: #e8b93f;
+  --secondary-hover: #d5a72e;
+  --on-secondary: #281d3a; /* texto sobre --secondary */
+
+  --selection: #e5d9fa;
+  --focus: #8a68d6;
+
+  /* Por componente */
+  --header: #ffffff;
+  --sidebar: #f0e9ff;
+  --sidebar-active: #ded3f5;
+  --btn-alt: #eae1fa;
+  --input: #ffffff;
+  --input-selected: #f0e9ff;
+  --table: #ffffff;
+  --table-alt: #f7f3ff;
+  --link: #7652c8;
+  --brand: #7652c8; /* bloque de marca del login */
+  --on-brand: #ffffff;
+
+  color-scheme: light;
+}
+
+/* ---------- Tema oscuro ---------- */
+[data-theme='dark'] {
+  --bg-primary: #171321;
+  --bg-secondary: #211b30;
+  --bg-surface: #2b2340;
+  --bg-elevated: #342a4b;
+  --border: #403653;
+
+  --text-primary: #f5f0ff;
+  --text-secondary: #b9aecf;
+  --text-disabled: #756b88;
+
+  --primary: #a78bfa;
+  --primary-hover: #beaaff;
+  --primary-active: #8b6de0;
+  --on-primary: #171321;
+
+  --secondary: #f4c95d;
+  --secondary-hover: #ffda78;
+  --on-secondary: #171321;
+
+  --selection: #392d55;
+  --focus: #c4aeff;
+
+  --header: #211b30;
+  --sidebar: #171321;
+  --sidebar-active: #392d55;
+  --btn-alt: #342a4b;
+  --input: #211b30;
+  --input-selected: #342a4b;
+  --table: #211b30;
+  --table-alt: #2b2340;
+  --link: #beaaff;
+  --brand: #211b30;
+  --on-brand: #f5f0ff;
+
+  color-scheme: dark;
+}
+
+/* ---------- Estados funcionales (iguales en ambos temas) ---------- */
+:root {
+  --success: #22c55e; /* operación completada */
+  --warning: #f59e0b; /* existencias bajas */
+  --danger: #ef4444; /* operación fallida / agotado */
+  --info: #38bdf8; /* mensajes informativos */
+  --neutral: #94a3b8; /* pendiente */
+  --on-status: #171321; /* texto sobre un color de estado */
+}

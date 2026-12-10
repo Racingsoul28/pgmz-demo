@@ -1,0 +1,132 @@
+/*
+ * PESTAÑAS — prefijo pst_.
+ * Barra de pestañas de los módulos y aplicativos abiertos (components/cmp_pestanas.jsx).
+ */
+
+/* ---------- Barra ---------- */
+.pst_barra {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--sidebar);
+  border-bottom: 1px solid var(--border);
+}
+
+.pst_lista {
+  margin: 0;
+  padding: 0.45rem 0.75rem 0;
+  list-style: none;
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto; /* con muchas pestañas la barra se desplaza */
+  scrollbar-width: thin;
+}
+
+/* ---------- Pestaña ---------- */
+.pst_pestana {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  margin-bottom: -1px; /* la activa tapa el borde inferior de la barra */
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--radio) var(--radio) 0 0;
+  color: var(--text-secondary);
+}
+
+.pst_pestana:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.pst_pestana.pst_pestanaActiva {
+  background: var(--bg-primary);
+  border-color: var(--border);
+  box-shadow: inset 0 2px 0 var(--primary);
+  color: var(--text-primary);
+}
+
+.pst_enlace {
+  max-width: 14rem;
+  padding: 0.55rem 0.9rem 0.6rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: inherit;
+  text-decoration: none;
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.pst_pestana:has(.pst_cerrar) .pst_enlace {
+  padding-right: 0.3rem;
+}
+
+.pst_cerrar {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.45rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pst_cerrar:hover {
+  background: var(--sidebar-active);
+  color: var(--text-primary);
+}
+
+.pst_cerrar svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* ---------- Contenido de cada pestaña ---------- */
+.pst_panel {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+/* Volver al módulo (izquierda) y Cerrar (derecha), sobre el aplicativo */
+.pst_herramientas {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pst_herramientas .lay_volver {
+  margin-bottom: 0;
+}
+
+.pst_cerrarPanel {
+  margin-left: auto;
+  padding: 0.35em 0.9em;
+  font-size: var(--t-sm);
+}
+
+/* En móvil la barra superior ya es fija: las pestañas se desplazan con la página */
+@media (max-width: 900px) {
+  .pst_barra {
+    position: static;
+  }
+}
+
+/* Punto junto al título: la pestaña tiene cambios sin guardar */
+.pst_pendiente {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.4rem;
+  border-radius: 50%;
+  background: var(--warning);
+  vertical-align: middle;
+}

@@ -1,0 +1,173 @@
+/*
+ * REPORTES (pantalla e impresión) — prefijo rep_.
+ * La estructura viene de sty_productos.css (pro_: cabecera, tabla, pestañas), sty_operacion.css
+ * (ope_: tarjetas de resumen, cifras) y sty_modulos.css (mod_: la lista de reportes).
+ * La impresión usa la página «carta» de sty_impresion.css (imp_).
+ */
+
+.rep_acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Filtros: rangos rápidos, fechas y sucursal en una franja que se acomoda */
+.rep_filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+.rep_rangos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  flex: 1 1 100%;
+}
+
+.rep_rango {
+  padding: 0.35rem 0.75rem;
+  font-size: var(--t-sm);
+}
+
+.rep_rangoActivo {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.rep_rangoActivo:hover {
+  background: var(--primary-hover);
+}
+
+.rep_generado {
+  margin: 0;
+}
+
+/* Mientras se actualiza se ven los datos anteriores, atenuados */
+.rep_actualizando {
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.rep_resumen {
+  margin-bottom: 1rem;
+}
+
+.rep_seccion + .rep_seccion {
+  margin-top: 1.75rem;
+}
+
+.rep_seccionTitulo {
+  margin: 1rem 0 0.35rem;
+  font-size: var(--t-lg);
+}
+
+.rep_seccionTexto {
+  margin: 0 0 0.75rem;
+  font-size: var(--t-sm);
+}
+
+.rep_tabla td,
+.rep_tabla th {
+  white-space: nowrap;
+}
+
+.rep_tabla td:first-child,
+.rep_tabla th:first-child {
+  white-space: normal;
+}
+
+.rep_filaTotal td {
+  border-top: 2px solid var(--border);
+  font-weight: 700;
+}
+
+.rep_nota {
+  margin: 1rem 0 0;
+  font-size: var(--t-sm);
+}
+
+/* ---- Impresión (tamaño carta, negro sobre blanco) ---------------------------------- */
+.rep_impreso {
+  font-size: 9pt;
+}
+
+.rep_impresoEncabezado {
+  margin-bottom: 4mm;
+  padding-bottom: 2mm;
+  border-bottom: 1.5pt solid #000;
+}
+
+.rep_impresoEncabezado h1 {
+  margin: 1mm 0;
+  font-size: 14pt;
+}
+
+.rep_impresoGenerado {
+  font-size: 8pt;
+}
+
+.rep_impresoResumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm 8mm;
+  margin: 0 0 4mm;
+}
+
+.rep_impresoResumen dt {
+  font-size: 8pt;
+}
+
+.rep_impresoResumen dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 11pt;
+}
+
+.rep_impresoSeccion + .rep_impresoSeccion {
+  margin-top: 6mm;
+}
+
+.rep_impresoSeccion h2 {
+  margin: 0 0 2mm;
+  font-size: 11pt;
+}
+
+.rep_impresoTabla th,
+.rep_impresoTabla td {
+  padding: 1mm 1.5mm;
+  border-bottom: 0.5pt solid #999;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rep_impresoTabla th {
+  border-bottom: 1pt solid #000;
+  font-size: 8pt;
+}
+
+.rep_impresoTabla .imp_num {
+  text-align: right;
+}
+
+.rep_impresoTabla thead {
+  display: table-header-group; /* encabezado repetido en cada página */
+}
+
+.rep_impresoTabla tr {
+  break-inside: avoid;
+}
+
+.rep_impresoTabla .rep_filaTotal td {
+  border-top: 1pt solid #000;
+  border-bottom: none;
+  font-weight: 700;
+}
+
+.rep_impresoVacio,
+.rep_impresoNota {
+  margin-top: 3mm;
+  font-size: 8pt;
+}
